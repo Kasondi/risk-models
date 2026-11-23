@@ -1,2 +1,2 @@
 # risk-models
-Actuarial risk model: assess company risk ad test counter-measures
+Actuarial risk model: assess company risk and test counter-measures
