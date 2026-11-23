@@ -1,0 +1,33 @@
+# Keeps the portfolio site up to date: every hour (and on demand) it asks the
+# site to pull your latest GitHub repositories. New repos appear automatically.
+#
+# Setup (repo Settings → Secrets and variables → Actions):
+#   PORTFOLIO_URL        e.g. https://portfolio-xxxx.onrender.com
+#   PORTFOLIO_SYNC_TOKEN same value as the site's SYNC_API_TOKEN
+name: Portfolio sync
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger GitHub sync on the site
+        env:
+          URL: ${{ secrets.PORTFOLIO_URL }}
+          TOKEN: ${{ secrets.PORTFOLIO_SYNC_TOKEN }}
+        run: |
+          if [ -z "$URL" ] || [ -z "$TOKEN" ]; then
+            echo "PORTFOLIO_URL / PORTFOLIO_SYNC_TOKEN secrets not set yet; skipping."; exit 0
+          fi
+          # Free hosts sleep when idle: retry while the site wakes up.
+          for i in 1 2 3 4; do
+            code=$(curl -s -o out.json -w "%{http_code}" -X POST -H "Authorization: Bearer $TOKEN" "$URL/api/sync/" --max-time 90) || code=000
+            cat out.json 2>/dev/null; echo
+            [ "$code" = "200" ] && exit 0
+            echo "Attempt $i returned $code; retrying in 30s"; sleep 30
+          done
+          exit 1
