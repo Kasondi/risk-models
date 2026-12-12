@@ -1,0 +1,127 @@
+{
+  "profile": {
+    "name": "Catherine Kasondi",
+    "headline": "Actuarial Science student, University of Essex",
+    "availability": "Seeking a summer 2027 internship in actuarial, risk or data roles",
+    "location": "Colchester, UK",
+    "email": "katekasondi@gmail.com",
+    "github_url": "https://github.com/Kasondi",
+    "linkedin_url": "https://www.linkedin.com/in/catherinekasondi1163",
+    "bio": "I grew up in Kenya, and my first real lesson in numbers came from a hotel till in Nairobi. Every evening the cash and M-Pesa had to match, and when they didn't, I had to find out why and explain it. I liked that kind of problem more than I expected.\n\nThat curiosity took me into Actuarial Science at Jomo Kenyatta University, where I became cohort representative and secretary of the actuarial students' association. I led a financial literacy project for scouts in Nairobi, and I wrote and presented a proposal to The Actuarial Society of Kenya on supporting student actuaries.\n\nI then moved to the UK, worked as an outdoor instructor at Scout Adventures and a teaching assistant at Linden Lodge School, and in October 2026 joined Year 2 of Actuarial Science at the University of Essex, on track for up to five IFoA exemptions. I work in Excel and R, I'm building my Python, and I use AI tools to help me draft and build models, then check the results against the numbers."
+  },
+  "experience": [
+    {
+      "role": "Volunteer Maths Tutor (upcoming)",
+      "organization": "Maths Club, University of Essex",
+      "location": "Colchester",
+      "start_date": "2027-01-01",
+      "end_date": null,
+      "description": "- Will teach budgeting and practical maths to teenage pupils."
+    },
+    {
+      "role": "Teaching Assistant (supply)",
+      "organization": "Linden Lodge School",
+      "location": "Wandsworth, London",
+      "start_date": "2026-04-01",
+      "end_date": "2026-10-01",
+      "description": "Placed through Engage Education.\n\n- Kept accurate records of pupil progress against structured learning plans.\n- Adapted to changing schedules.\n- Worked within strict safeguarding protocols."
+    },
+    {
+      "role": "Outdoor Instructor",
+      "organization": "Scout Adventures",
+      "location": "Youlbury, Oxfordshire",
+      "start_date": "2025-02-01",
+      "end_date": "2025-11-01",
+      "description": "- Delivered sessions to about 60 scouts a day.\n- Assessed environmental risks and adjusted activities.\n- Handled reception and till duties."
+    },
+    {
+      "role": "Cashier",
+      "organization": "Senator Hotel",
+      "location": "Nairobi",
+      "start_date": "2023-05-01",
+      "end_date": "2023-09-01",
+      "description": "- Did manual calculations for cash and M-Pesa transactions, serving 50+ customers in peak three-hour periods.\n- Explained end-of-day discrepancies to management."
+    }
+  ],
+  "education": [
+    {
+      "institution": "University of Essex",
+      "qualification": "BSc Actuarial Science",
+      "start_date": "2026-10-01",
+      "end_date": "2028-07-01",
+      "description": "Direct entry to Year 2, on track for up to 5 IFoA exemptions.\n\n**Modules:** Statistics, Linear Algebra, Contingencies, Financial Mathematics, Survival Analysis, Optimisation, Finance and Financial Reporting, Ordinary Differential Equations."
+    },
+    {
+      "institution": "Jomo Kenyatta University of Agriculture and Technology (JKUAT)",
+      "qualification": "BSc Actuarial Science (Years 1–2)",
+      "start_date": "2022-09-01",
+      "end_date": "2025-01-01",
+      "description": "Completed Years 1 and 2, then relocated to the UK.\n\n**Selected results:** Mathematics for Sciences A, Information Technology for Statistics A, Database Management A, Business Economics I A, Probability and Statistics I B, Calculus for Statistics II B, Algebra for Statistics and Finance B, Discrete Mathematics B.\n\n**Leadership:** Cohort Representative for about 90 students; Secretary of JKUASA (the actuarial students' association).\n\n**Involvement:** Regular attendee at ASSK and TASK events; observer at the ASSK Product Design and Modelling Competition."
+    },
+    {
+      "institution": "",
+      "qualification": "Kenya Certificate of Secondary Education (KCSE)",
+      "start_date": null,
+      "end_date": null,
+      "description": "Mathematics B, Computer Studies A, Biology A-, Geography A-, Physics B-, English B, Kiswahili B+, Chemistry C+."
+    }
+  ],
+  "skills": [
+    {"name": "Excel", "category": "Technical"},
+    {"name": "R (statistics)", "category": "Technical"},
+    {"name": "Python (basic, building)", "category": "Technical"},
+    {"name": "Statistics & financial modelling", "category": "Technical"},
+    {"name": "Data handling & analysis", "category": "Technical"},
+    {"name": "AI tools (drafting & Excel modelling, results checked)", "category": "Technical"},
+    {"name": "Record-keeping", "category": "Professional"},
+    {"name": "Problem-solving", "category": "Professional"},
+    {"name": "Attention to detail", "category": "Professional"},
+    {"name": "Written & verbal communication", "category": "Professional"},
+    {"name": "Teamwork", "category": "Professional"}
+  ],
+  "projects": [
+    {
+      "title": "Financial Literacy for Scouts",
+      "role": "Project Lead",
+      "period": "Feb – Oct 2024",
+      "status": "completed",
+      "summary": "Taught budgeting and core numerical concepts to about 100 scouts in Nairobi over two months.",
+      "description": "## Overview\nA financial literacy programme for scouts in Nairobi, delivered to about 100 participants over two months.\n\n## What I did\n- Planned the content and coordinated delivery.\n- Taught budgeting and core numerical concepts to mixed-age audiences.\n- Managed logistics, timelines and stakeholders.",
+      "topics": ["financial-literacy", "leadership", "teaching"],
+      "is_featured": true,
+      "order": 1
+    },
+    {
+      "title": "TASK Proposal: Supporting Student Actuaries",
+      "role": "Researcher and author",
+      "period": "Sep 2024",
+      "status": "completed",
+      "summary": "Researched gaps in support for student actuaries and presented recommendations to The Actuarial Society of Kenya.",
+      "description": "## Overview\nA proposal to The Actuarial Society of Kenya (TASK) on how it could better support student actuaries.\n\n## What I did\n- Researched gaps in the support available to student actuaries.\n- Refined the recommendations with peer feedback.\n- Wrote the proposal document and presented it with slides.",
+      "homepage_url": "https://canva.link/bkeyraymhzbudhv",
+      "topics": ["research", "actuarial-profession", "presentation"],
+      "is_featured": true,
+      "order": 2
+    },
+    {
+      "title": "Risk Models",
+      "status": "completed",
+      "summary": "Actuarial risk model: assess company risk and test counter-measures.",
+      "description": "An actuarial model that quantifies a company's risk exposure and tests how counter-measures change the outcome.",
+      "language": "Python",
+      "topics": ["actuarial", "risk", "simulation"],
+      "is_featured": true,
+      "order": 3
+    },
+    {
+      "title": "Excel Pension-Cost Model",
+      "period": "Planned",
+      "status": "planned",
+      "summary": "A pension-cost model on a public UK mortality table, with adjustable longevity, discount rate and inflation.",
+      "description": "## Plan\n- Build the model on a public UK mortality table.\n- Make longevity, discount rate and inflation adjustable.\n- Add a one-page summary of the results.",
+      "language": "Excel",
+      "topics": ["pensions", "mortality", "excel"],
+      "order": 4
+    }
+  ]
+}
