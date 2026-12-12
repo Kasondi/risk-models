@@ -1,0 +1,26 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Actuarial Models{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'core/style.css' %}">
+</head>
+<body>
+  <header class="site">
+    <a class="brand" href="{% url 'home' %}">Actuarial Models</a>
+    <nav>
+      {% with request.resolver_match.app_name as app %}
+      <a href="{% url 'life:quote' %}" {% if app == 'life' %}class="active"{% endif %}>Life &amp; annuities</a>
+      <a href="{% url 'pricing:price' %}" {% if app == 'pricing' %}class="active"{% endif %}>Premium pricing</a>
+      <a href="{% url 'pensions:valuation' %}" {% if app == 'pensions' %}class="active"{% endif %}>Pensions</a>
+      <a href="{% url 'risk:index' %}" {% if app == 'risk' %}class="active"{% endif %}>Company risk</a>
+      {% endwith %}
+    </nav>
+  </header>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

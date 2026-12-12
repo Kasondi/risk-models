@@ -1,0 +1,14 @@
+{% extends "core/base.html" %}
+{% block title %}Life table · Actuarial Models{% endblock %}
+{% block content %}
+<h1>Life table</h1>
+<p class="lead">Standard Ultimate Life Table, starting from 100,000 lives at age 0. <a href="{% url 'life:quote' %}">Back to the calculator</a>.</p>
+<table class="data numbers">
+  <thead><tr><th>Age</th><th>l<sub>x</sub> alive</th><th>d<sub>x</sub> deaths</th><th>q<sub>x</sub></th><th>e<sub>x</sub> (years)</th></tr></thead>
+  <tbody>
+  {% for r in rows %}
+    <tr><td>{{ r.age }}</td><td>{{ r.lx|floatformat:"1g" }}</td><td>{{ r.dx|floatformat:"1g" }}</td><td>{{ r.qx|floatformat:6 }}</td><td>{{ r.ex|floatformat:2 }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

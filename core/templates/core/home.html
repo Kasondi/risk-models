@@ -1,0 +1,23 @@
+{% extends "core/base.html" %}
+{% block content %}
+<h1>Actuarial Models</h1>
+<p class="lead">Simple actuarial calculators built with Python and Django. Each model lives in its own app with its maths in plain Python.</p>
+<div class="cards">
+  <a class="card" href="{% url 'life:quote' %}">
+    <h2>Life insurance &amp; annuities</h2>
+    <p>Price whole life, term and endowment insurance and life annuities from a standard mortality table.</p>
+  </a>
+  <a class="card" href="{% url 'pricing:price' %}">
+    <h2>Premium pricing</h2>
+    <p>Build a gross premium from claim frequency, claim size, expenses, commission and profit.</p>
+  </a>
+  <a class="card" href="{% url 'pensions:valuation' %}">
+    <h2>Pension valuation</h2>
+    <p>Value a defined benefit scheme's liabilities and yearly service cost for its members.</p>
+  </a>
+  <a class="card muted" href="{% url 'risk:index' %}">
+    <h2>Company risk</h2>
+    <p>Separate model, not built yet.</p>
+  </a>
+</div>
+{% endblock %}

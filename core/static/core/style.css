@@ -1,0 +1,59 @@
+:root {
+  --bg: #f6f7f9; --panel: #fff; --text: #1f2937; --muted: #6b7280;
+  --line: #e5e7eb; --accent: #2563eb; --accent-soft: #eff4ff; --error: #b91c1c;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); }
+a { color: var(--accent); }
+header.site { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; padding: .8rem 2rem; background: var(--panel); border-bottom: 1px solid var(--line); }
+.brand { font-weight: 700; color: var(--text); text-decoration: none; }
+nav { display: flex; flex-wrap: wrap; gap: .25rem; }
+nav a { padding: .35rem .7rem; border-radius: 6px; color: var(--muted); text-decoration: none; }
+nav a:hover { background: var(--bg); color: var(--text); }
+nav a.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+main { max-width: 1200px; margin: 0 auto; padding: 1.5rem 2rem 3rem; }
+h1 { margin: .2rem 0 .3rem; font-size: 1.6rem; }
+h2 { font-size: 1.05rem; margin: 1.4rem 0 .6rem; }
+.panel h2 { margin-top: 0; }
+.lead { color: var(--muted); max-width: 70ch; margin-top: 0; }
+.note { color: var(--muted); font-size: .9rem; }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+.card { display: block; padding: 1.2rem; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; color: var(--text); text-decoration: none; }
+.card:hover { border-color: var(--accent); }
+.card h2 { margin: 0 0 .4rem; }
+.card p { margin: 0; color: var(--muted); }
+.card.muted { opacity: .65; }
+
+.layout { display: grid; grid-template-columns: 320px 1fr; gap: 1.5rem; align-items: start; margin-top: 1rem; }
+@media (max-width: 800px) { .layout { grid-template-columns: 1fr; } main { padding: 1rem; } }
+.layout section { min-width: 0; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 1.1rem; margin-bottom: 1rem; }
+.empty { color: var(--muted); }
+
+.field { display: block; margin-bottom: .8rem; }
+.field span { display: block; font-size: .85rem; font-weight: 600; margin-bottom: .25rem; }
+.field input, .field select { width: 100%; padding: .45rem .55rem; border: 1px solid #d1d5db; border-radius: 6px; font: inherit; background: #fff; }
+.field input:focus, .field select:focus { outline: 2px solid var(--accent-soft); border-color: var(--accent); }
+.field small { display: block; color: var(--muted); font-size: .8rem; margin-top: .2rem; }
+.field small.error, .errors { color: var(--error); }
+.errors ul { margin: 0 0 .8rem; padding-left: 1.1rem; }
+button { background: var(--accent); color: #fff; border: 0; border-radius: 6px; padding: .55rem 1rem; font: inherit; font-weight: 600; cursor: pointer; }
+button:hover { filter: brightness(1.1); }
+button.link { background: none; color: var(--error); padding: 0; font-weight: 400; font-size: .85rem; }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+.stat { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: .9rem 1rem; }
+.stat span { display: block; color: var(--muted); font-size: .85rem; }
+.stat strong { font-size: 1.45rem; font-variant-numeric: tabular-nums; }
+
+table.data { width: 100%; border-collapse: collapse; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; margin-bottom: 1rem; }
+table.data th, table.data td { padding: .5rem .75rem; border-bottom: 1px solid var(--line); text-align: left; }
+table.data thead th, table.data tfoot th { background: #f9fafb; font-size: .85rem; }
+table.numbers td, table.numbers th { font-variant-numeric: tabular-nums; }
+table.data tr.base td { background: var(--accent-soft); font-weight: 600; }
+table.data form { margin: 0; }
+.bar { background: var(--bg); border-radius: 4px; height: .6rem; min-width: 120px; }
+.bar i { display: block; height: 100%; background: var(--accent); border-radius: 4px; }
+.chart-box { margin-top: 1rem; }
+code { background: var(--line); padding: .1rem .3rem; border-radius: 4px; }

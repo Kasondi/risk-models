@@ -1,0 +1,48 @@
+{% extends "core/base.html" %}
+{% load static %}
+{% block title %}Life & annuities · Actuarial Models{% endblock %}
+{% block content %}
+<h1>Life insurance &amp; annuities</h1>
+<p class="lead">Mortality: Standard Ultimate Life Table (Gompertz–Makeham). Benefits are paid at the end of the year of death and annuities at the start of each year. <a href="{% url 'life:table' %}">See the life table</a>.</p>
+<div class="layout">
+  <form method="get" class="panel">
+    {% include "core/_form.html" %}
+    <button type="submit">Calculate</button>
+  </form>
+  <section>
+    {% if result %}
+    <div class="stats">
+      <div class="stat"><span>Single premium</span><strong>{{ result.single_premium|floatformat:"2g" }}</strong></div>
+      <div class="stat"><span>Annual premium</span><strong>{{ result.annual_premium|floatformat:"2g" }}</strong></div>
+      <div class="stat"><span>Life expectancy</span><strong>{{ result.life_expectancy|floatformat:1 }} yrs</strong></div>
+    </div>
+    <table class="data">
+      <tr><th>Product</th><td>{{ result.product }}</td></tr>
+      <tr><th>Benefit factor (per 1 of benefit)</th><td>{{ result.factor|floatformat:5 }}</td></tr>
+      <tr><th>Premium annuity factor</th><td>{{ result.premium_annuity|floatformat:5 }}</td></tr>
+    </table>
+    <div class="panel chart-box">
+      <h2>Chance of surviving from age {{ form.cleaned_data.age }}</h2>
+      <canvas id="survival" height="220"></canvas>
+    </div>
+    {{ chart|json_script:"chart-data" }}
+    {% endif %}
+  </section>
+</div>
+{% endblock %}
+{% block scripts %}
+{% if chart %}
+<script src="{% static 'core/chart.umd.min.js' %}"></script>
+<script>
+  const d = JSON.parse(document.getElementById("chart-data").textContent);
+  new Chart(document.getElementById("survival"), {
+    type: "line",
+    data: { labels: d.ages, datasets: [{ label: "Probability alive", data: d.survival,
+      borderColor: "#2563eb", backgroundColor: "rgba(37,99,235,.08)", fill: true, pointRadius: 0, tension: .2 }] },
+    options: { plugins: { legend: { display: false } },
+      scales: { x: { title: { display: true, text: "Age" } },
+                y: { min: 0, max: 1, title: { display: true, text: "Probability" } } } }
+  });
+</script>
+{% endif %}
+{% endblock %}

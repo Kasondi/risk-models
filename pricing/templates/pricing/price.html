@@ -1,0 +1,48 @@
+{% extends "core/base.html" %}
+{% block title %}Premium pricing · Actuarial Models{% endblock %}
+{% block content %}
+<h1>Premium pricing</h1>
+<p class="lead">Pure premium = frequency × average claim. Gross premium = (pure premium + fixed expense) ÷ (1 − expenses % − commission % − profit %).</p>
+<div class="layout">
+  <form method="get" class="panel">
+    {% include "core/_form.html" %}
+    <button type="submit">Calculate</button>
+  </form>
+  <section>
+    {% if result %}
+    <div class="stats">
+      <div class="stat"><span>Gross premium per policy</span><strong>{{ result.gross_premium|floatformat:"2g" }}</strong></div>
+      <div class="stat"><span>Pure premium</span><strong>{{ result.pure_premium|floatformat:"2g" }}</strong></div>
+      <div class="stat"><span>Expected loss ratio</span><strong>{% widthratio result.loss_ratio 1 100 %}%</strong></div>
+    </div>
+    <h2>Where the premium goes</h2>
+    <table class="data numbers">
+      <thead><tr><th>Component</th><th>Amount</th><th>Share</th></tr></thead>
+      <tbody>
+      {% for b in result.breakdown %}
+        <tr><td>{{ b.label }}</td><td>{{ b.amount|floatformat:"2g" }}</td>
+            <td><div class="bar"><i style="width: {% widthratio b.share 1 100 %}%"></i></div></td></tr>
+      {% endfor %}
+      </tbody>
+      <tfoot><tr><th>Gross premium</th><th>{{ result.gross_premium|floatformat:"2g" }}</th><th></th></tr></tfoot>
+    </table>
+    <h2>Portfolio</h2>
+    <table class="data numbers">
+      <tr><th>Expected claims</th><td>{{ result.portfolio_claims|floatformat:"0g" }}</td></tr>
+      <tr><th>Premium income</th><td>{{ result.portfolio_premium|floatformat:"0g" }}</td></tr>
+    </table>
+    <h2>What if the assumptions are wrong?</h2>
+    <p class="note">Gross premium if claim frequency or claim size turn out different from what you assumed.</p>
+    <table class="data numbers">
+      <thead><tr><th>Change</th><th>Frequency changes</th><th>Claim size changes</th></tr></thead>
+      <tbody>
+      {% for s in result.sensitivity %}
+        <tr {% if s.change == 0 %}class="base"{% endif %}><td>{% if s.change > 0 %}+{% endif %}{% widthratio s.change 1 100 %}%</td>
+            <td>{{ s.frequency|floatformat:"2g" }}</td><td>{{ s.severity|floatformat:"2g" }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

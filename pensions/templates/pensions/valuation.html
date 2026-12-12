@@ -1,0 +1,47 @@
+{% extends "core/base.html" %}
+{% block title %}Pension valuation · Actuarial Models{% endblock %}
+{% block content %}
+<h1>Defined benefit pension valuation</h1>
+<p class="lead">Pension = accrual rate × years of service × final salary, paid yearly for life from retirement. Liabilities use the projected unit credit method and the Standard Ultimate Life Table.</p>
+<div class="layout">
+  <div>
+    <form method="get" class="panel">
+      <h2>Assumptions</h2>
+      {% include "core/_form.html" with form=assumptions_form %}
+      <button type="submit">Value scheme</button>
+    </form>
+    <form method="post" class="panel">
+      {% csrf_token %}
+      <h2>Add a member</h2>
+      {% include "core/_form.html" with form=member_form %}
+      <button type="submit">Add member</button>
+    </form>
+  </div>
+  <section>
+    {% if result %}
+    <div class="stats">
+      <div class="stat"><span>Total liability</span><strong>{{ result.total_liability|floatformat:"0g" }}</strong></div>
+      <div class="stat"><span>Service cost this year</span><strong>{{ result.total_service_cost|floatformat:"0g" }}</strong></div>
+      <div class="stat"><span>Members</span><strong>{{ members|length }}</strong></div>
+    </div>
+    <table class="data numbers">
+      <thead><tr><th>Member</th><th>Status</th><th>Age</th><th>Final salary</th><th>Pension a year</th><th>Annuity factor</th><th>Liability</th><th>Service cost</th><th></th></tr></thead>
+      <tbody>
+      {% for r in result.members %}
+        <tr>
+          <td>{{ r.name }}</td><td>{{ r.status }}</td><td>{{ r.age }}</td>
+          <td>{{ r.final_salary|floatformat:"0g" }}</td><td>{{ r.pension|floatformat:"0g" }}</td>
+          <td>{{ r.annuity_factor|floatformat:3 }}</td><td>{{ r.liability|floatformat:"0g" }}</td>
+          <td>{{ r.service_cost|floatformat:"0g" }}</td>
+          <td><form method="post" action="{% url 'pensions:delete_member' r.id %}">{% csrf_token %}<button class="link" type="submit">Remove</button></form></td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    <p class="note">Final salary for active members is projected to retirement age. Members at or over retirement age are treated as pensioners.</p>
+    {% elif not members %}
+    <div class="panel empty">No members yet. Add one with the form, or in the <a href="{% url 'admin:index' %}">admin</a>.</div>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}
