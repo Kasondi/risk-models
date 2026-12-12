@@ -27,7 +27,7 @@ h2 { font-size: 1.05rem; margin: 1.4rem 0 .6rem; }
 
 .layout { display: grid; grid-template-columns: 320px 1fr; gap: 1.5rem; align-items: start; margin-top: 1rem; }
 @media (max-width: 800px) { .layout { grid-template-columns: 1fr; } main { padding: 1rem; } }
-.layout section { min-width: 0; }
+.layout section { min-width: 0; overflow-x: auto; }
 .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 1.1rem; margin-bottom: 1rem; }
 .empty { color: var(--muted); }
 
@@ -57,3 +57,6 @@ table.data form { margin: 0; }
 .bar i { display: block; height: 100%; background: var(--accent); border-radius: 4px; }
 .chart-box { margin-top: 1rem; }
 code { background: var(--line); padding: .1rem .3rem; border-radius: 4px; }
+.panel.inline { display: flex; flex-wrap: wrap; align-items: end; gap: 1rem; max-width: 520px; }
+.panel.inline .field { margin: 0; flex: 1; }
+.field input[type=checkbox] { width: auto; margin-right: .4rem; }

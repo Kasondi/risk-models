@@ -25,7 +25,7 @@ def valuation(request):
             accrual_rate=1 / d["accrual_denominator"],
         )
         data = [
-            engine.MemberData(m.name, m.age, float(m.salary), float(m.service), m.retirement_age)
+            engine.MemberData(m.name, m.age, float(m.salary), float(m.service), m.retirement_age, m.sex)
             for m in members
         ]
         result = engine.value_scheme(data, assumptions)

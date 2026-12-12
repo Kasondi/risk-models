@@ -2,7 +2,7 @@
 {% block title %}Pension valuation · Actuarial Models{% endblock %}
 {% block content %}
 <h1>Defined benefit pension valuation</h1>
-<p class="lead">Pension = accrual rate × years of service × final salary, paid yearly for life from retirement. Liabilities use the projected unit credit method and the Standard Ultimate Life Table.</p>
+<p class="lead">Pension = accrual rate × years of service × final salary, paid yearly for life from retirement. Liabilities use the projected unit credit method, with PMA92C20 mortality for men and PFA92C20 for women.</p>
 <div class="layout">
   <div>
     <form method="get" class="panel">
@@ -25,11 +25,11 @@
       <div class="stat"><span>Members</span><strong>{{ members|length }}</strong></div>
     </div>
     <table class="data numbers">
-      <thead><tr><th>Member</th><th>Status</th><th>Age</th><th>Final salary</th><th>Pension a year</th><th>Annuity factor</th><th>Liability</th><th>Service cost</th><th></th></tr></thead>
+      <thead><tr><th>Member</th><th>Table</th><th>Status</th><th>Age</th><th>Final salary</th><th>Pension a year</th><th>Annuity factor</th><th>Liability</th><th>Service cost</th><th></th></tr></thead>
       <tbody>
       {% for r in result.members %}
         <tr>
-          <td>{{ r.name }}</td><td>{{ r.status }}</td><td>{{ r.age }}</td>
+          <td>{{ r.name }}</td><td>{{ r.table }}</td><td>{{ r.status }}</td><td>{{ r.age }}</td>
           <td>{{ r.final_salary|floatformat:"0g" }}</td><td>{{ r.pension|floatformat:"0g" }}</td>
           <td>{{ r.annuity_factor|floatformat:3 }}</td><td>{{ r.liability|floatformat:"0g" }}</td>
           <td>{{ r.service_cost|floatformat:"0g" }}</td>

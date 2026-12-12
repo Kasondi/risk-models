@@ -5,4 +5,4 @@ from .models import Member
 
 @admin.register(Member)
 class MemberAdmin(admin.ModelAdmin):
-    list_display = ("name", "age", "salary", "service", "retirement_age")
+    list_display = ("name", "sex", "age", "salary", "service", "retirement_age")

@@ -13,14 +13,21 @@ class PensionEngineTests(SimpleTestCase):
         final_salary = 30_000 * 1.03**20
         self.assertAlmostEqual(r["final_salary"], final_salary)
         self.assertAlmostEqual(r["pension"], 10 / 60 * final_salary)
-        self.assertAlmostEqual(r["liability"], r["pension"] * deferred_annuity_due(45, 0.04, 20))
+        self.assertAlmostEqual(r["liability"], r["pension"] * deferred_annuity_due(45, 0.04, 20, "PMA92C20"))
         self.assertAlmostEqual(r["service_cost"], r["liability"] / 10)
 
     def test_pensioner(self):
-        r = value_member(MemberData("P", 70, 24_000, 30, 65), self.a)
+        r = value_member(MemberData("P", 70, 24_000, 30, 65, sex="F"), self.a)
         self.assertEqual(r["status"], "Pensioner")
-        self.assertAlmostEqual(r["liability"], 30 / 60 * 24_000 * annuity_due(70, 0.04))
+        self.assertEqual(r["table"], "PFA92C20")
+        self.assertAlmostEqual(r["liability"], 30 / 60 * 24_000 * annuity_due(70, 0.04, None, "PFA92C20"))
         self.assertEqual(r["service_cost"], 0)
+
+    def test_women_cost_more_than_men(self):
+        # Women live longer, so the same pension is worth more
+        man = value_member(MemberData("M", 65, 30_000, 20, 65, sex="M"), self.a)
+        woman = value_member(MemberData("F", 65, 30_000, 20, 65, sex="F"), self.a)
+        self.assertGreater(woman["liability"], man["liability"])
 
     def test_higher_discount_rate_lowers_liability(self):
         members = [MemberData("A", 40, 40_000, 5)]
@@ -32,7 +39,7 @@ class PensionEngineTests(SimpleTestCase):
 class PensionViewTests(TestCase):
     def test_add_value_and_remove_member(self):
         self.assertContains(self.client.get("/pensions/"), "No members yet")
-        self.client.post("/pensions/", {"name": "Ann", "age": 50, "salary": 40000,
+        self.client.post("/pensions/", {"name": "Ann", "sex": "F", "age": 50, "salary": 40000,
                                         "service": 20, "retirement_age": 65})
         self.assertContains(self.client.get("/pensions/"), "Total liability")
         member = Member.objects.get(name="Ann")

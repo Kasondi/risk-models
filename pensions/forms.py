@@ -6,7 +6,7 @@ from .models import Member
 class MemberForm(forms.ModelForm):
     class Meta:
         model = Member
-        fields = ["name", "age", "salary", "service", "retirement_age"]
+        fields = ["name", "sex", "age", "salary", "service", "retirement_age"]
 
 
 class AssumptionsForm(forms.Form):
