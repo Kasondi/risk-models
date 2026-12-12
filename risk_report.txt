@@ -1,0 +1,83 @@
+========================================================================================
+PART 1 - BASELINE RISK ASSESSMENT
+========================================================================================
+Company           : Northwind General Insurance (fictional)
+Own funds         :      520.0 m
+Expected result   :       85.3 m  (after mitigation costs: 0.0 m)
+SCR (VaR 99.5%)   :      431.5 m
+TVaR 99.5%        :    1,041.3 m
+Solvency ratio    :       121%   (appetite >= 150%)
+P(ruin, 1 year)   :     0.267%   (appetite <= 0.2%)
+Diversification   :      48.1%
+
+RISK REGISTER
+Risk             Standalone SCR  % of total  P(loss>5% cap)   L   I  Score   Rating
+----------------------------------------------------------------------------------------
+Equity market           197.9 m       23.8%          42.81%   5   5     25     HIGH
+Underwriting            363.1 m       43.7%          22.63%   4   5     20     HIGH
+Interest rate           123.5 m       14.9%          29.32%   4   4     16     HIGH
+Operational             109.9 m       13.2%           5.90%   3   4     12   MEDIUM
+Credit                   37.1 m        4.5%           1.22%   2   2      4      LOW
+
+Within risk appetite? NO - action required
+
+========================================================================================
+PART 2 - MITIGATION ANALYSIS
+========================================================================================
+Individual counter-measures (each tested alone against the baseline):
+Code Measure                                       Cost  SCR saved  Saved/Cost  New ratio
+----------------------------------------------------------------------------------------
+A    Quota-share reinsurance 30%                  9.0 m     66.5 m         7.4       143%
+B    Cat XL 250 xs 40 per event                  13.8 m     84.6 m         6.1       150%
+C    Equity put hedge (80% strike, 70%)           2.7 m      8.0 m         3.0       123%
+D    Receiver swap closing 80% of duration gap    0.2 m     19.2 m       113.5       126%
+E    Sell BB, rotate to AA/A                      3.4 m      1.7 m         0.5       121%
+F    Op-risk controls + cyber cover               6.0 m     10.4 m         1.7       124%
+
+Combinations tested: 64;  meeting risk appetite: 44
+Recommended (cheapest programme meeting appetite):
+  [A] Quota-share reinsurance 30%                -> Underwriting: Cede 30% of premium & claims; ceding commission covers expenses minus a 3% margin.
+  [D] Receiver swap closing 80% of duration gap  -> Interest rate: Receive-fixed swap; cost 4bp running on notional.
+
+Top 5 feasible programmes by cost:
+  A+D            cost    9.2 m   SCR   331.4 m   ratio  157%   ruin 0.176%
+  A+C            cost   11.7 m   SCR   345.2 m   ratio  151%   ruin 0.181%
+  A+C+D          cost   11.8 m   SCR   320.1 m   ratio  162%   ruin 0.174%
+  A+D+E          cost   12.5 m   SCR   328.4 m   ratio  158%   ruin 0.174%
+  B+D            cost   14.0 m   SCR   300.7 m   ratio  173%   ruin 0.165%
+
+========================================================================================
+POST-MITIGATION RISK PROFILE (A+D)
+========================================================================================
+Company           : Northwind General Insurance (fictional)
+Own funds         :      520.0 m
+Expected result   :       54.1 m  (after mitigation costs: 9.2 m)
+SCR (VaR 99.5%)   :      331.4 m
+TVaR 99.5%        :      748.7 m
+Solvency ratio    :       157%   (appetite >= 150%)
+P(ruin, 1 year)   :     0.176%   (appetite <= 0.2%)
+Diversification   :      46.9%
+
+RISK REGISTER
+Risk             Standalone SCR  % of total  P(loss>5% cap)   L   I  Score   Rating
+----------------------------------------------------------------------------------------
+Equity market           197.9 m       31.7%          42.81%   5   5     25     HIGH
+Underwriting            254.2 m       40.7%          17.20%   4   5     20     HIGH
+Operational             109.9 m       17.6%           5.90%   3   4     12   MEDIUM
+Credit                   37.1 m        6.0%           1.22%   2   2      4      LOW
+Interest rate            24.7 m        4.0%           0.32%   1   1      1      LOW
+
+========================================================================================
+BEFORE vs AFTER
+========================================================================================
+Metric                        Before         After
+SCR (m)                        431.5         331.4
+TVaR 99.5% (m)               1,041.3         748.7
+Solvency ratio                  121%          157%
+P(ruin)                       0.267%        0.176%
+Expected result (m)             85.3          54.1
+1-in-200 loss (m)              346.2         277.2
+Return on capital              19.8%         16.3%
+
+Interpretation: the programme gives up some expected profit (mitigation cost) to cut
+tail risk; capital released and return on risk capital show whether that trade is worth it.
