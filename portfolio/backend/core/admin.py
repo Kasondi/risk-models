@@ -16,7 +16,7 @@ class ProfileAdmin(admin.ModelAdmin):
 
 @admin.register(Project)
 class ProjectAdmin(admin.ModelAdmin):
-    list_display = ["title", "source", "language", "stars", "is_visible", "is_featured", "is_private", "repo_pushed_at"]
+    list_display = ["title", "source", "status", "language", "stars", "is_visible", "is_featured", "is_private", "repo_pushed_at"]
     list_editable = ["is_visible", "is_featured"]
     list_filter = ["source", "is_visible", "is_featured", "is_private", "language"]
     search_fields = ["title", "summary", "repo_full_name"]
@@ -26,7 +26,7 @@ class ProjectAdmin(admin.ModelAdmin):
         "repo_created_at", "repo_pushed_at", "created_at", "updated_at",
     ]
     fieldsets = [
-        (None, {"fields": ["title", "slug", "summary", "description", "image_url", "homepage_url"]}),
+        (None, {"fields": ["title", "slug", "role", "period", "status", "summary", "description", "image_url", "homepage_url"]}),
         ("Display", {"fields": ["is_visible", "is_featured", "order", "lock_content"]}),
         ("Tags", {"fields": ["language", "topics"]}),
         ("GitHub", {"classes": ["collapse"], "fields": [

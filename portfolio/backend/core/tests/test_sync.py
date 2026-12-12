@@ -167,3 +167,24 @@ class AdoptPlaceholderTests(TestCase):
         p = Project.objects.get()
         self.assertEqual((p.github_id, p.source, p.is_featured), (1, "github", True))
         self.assertEqual(p.description, "# README for Kasondi/risk-models")
+
+
+class SeedContentTests(TestCase):
+    def test_loads_cv_and_keeps_admin_edits_unless_replace(self):
+        from django.core.management import call_command
+
+        call_command("seed_portfolio", verbosity=0)
+        from core.models import Education, Experience, Profile
+
+        self.assertEqual(Profile.load().name, "Catherine Kasondi")
+        self.assertTrue(Experience.objects.exists() and Education.objects.exists())
+        self.assertEqual(Project.objects.get(title="Excel Pension-Cost Model").status, "planned")
+
+        Profile.objects.update(headline="Edited in admin")
+        call_command("seed_portfolio", verbosity=0)
+        self.assertEqual(Profile.load().headline, "Edited in admin")
+        count = Project.objects.count()
+
+        call_command("seed_portfolio", "--replace", verbosity=0)
+        self.assertEqual(Profile.load().headline, "Actuarial Science student, University of Essex")
+        self.assertEqual(Project.objects.count(), count)  # no duplicates

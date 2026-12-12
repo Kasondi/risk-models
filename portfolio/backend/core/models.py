@@ -6,7 +6,10 @@ class Profile(models.Model):
     """The single 'about me' record shown in the hero and contact sections."""
 
     name = models.CharField(max_length=120)
-    headline = models.CharField(max_length=200, help_text="e.g. 'Actuarial Analyst & Risk Modeller'")
+    headline = models.CharField(max_length=200, help_text="e.g. 'Actuarial Science student, University of Essex'")
+    availability = models.CharField(
+        max_length=200, blank=True, help_text="Shown as a highlight under your name, e.g. what roles you're seeking."
+    )
     bio = models.TextField(blank=True, help_text="Markdown supported.")
     location = models.CharField(max_length=120, blank=True)
     email = models.EmailField(blank=True, help_text="Shown publicly on the site if set.")
@@ -55,7 +58,7 @@ class Experience(Ordered):
 
 
 class Education(Ordered):
-    institution = models.CharField(max_length=150)
+    institution = models.CharField(max_length=150, blank=True)
     qualification = models.CharField(max_length=150)
     start_date = models.DateField(null=True, blank=True)
     end_date = models.DateField(null=True, blank=True)
@@ -73,11 +76,13 @@ class Skill(Ordered):
     name = models.CharField(max_length=80, unique=True)
     category = models.CharField(max_length=80, default="General", help_text="e.g. Languages, Actuarial, Tools")
     level = models.PositiveSmallIntegerField(
-        default=3, choices=[(i, str(i)) for i in range(1, 6)], help_text="1 (learning) – 5 (expert)"
+        default=0,
+        choices=[(0, "Not shown")] + [(i, str(i)) for i in range(1, 6)],
+        help_text="1 (learning) – 5 (expert). 'Not shown' lists the skill without a rating bar.",
     )
 
     class Meta:
-        ordering = ["category", "order", "name"]
+        ordering = ["order", "name"]  # categories appear in the order of their first skill
 
     def __str__(self) -> str:
         return self.name
@@ -88,11 +93,19 @@ class Project(Ordered):
         MANUAL = "manual", "Added manually"
         GITHUB = "github", "Synced from GitHub"
 
+    class Status(models.TextChoices):
+        COMPLETED = "completed", "Completed"
+        IN_PROGRESS = "in_progress", "In progress"
+        PLANNED = "planned", "Planned"
+
     title = models.CharField(max_length=150)
     slug = models.SlugField(max_length=160, unique=True)
     summary = models.CharField(max_length=300, blank=True)
     description = models.TextField(blank=True, help_text="Markdown. For GitHub projects this defaults to the README.")
     source = models.CharField(max_length=10, choices=Source.choices, default=Source.MANUAL)
+    status = models.CharField(max_length=12, choices=Status.choices, default=Status.COMPLETED)
+    period = models.CharField(max_length=60, blank=True, help_text="Shown on the card, e.g. 'Feb – Oct 2024'.")
+    role = models.CharField(max_length=100, blank=True, help_text="Your role, e.g. 'Project Lead'.")
 
     # GitHub metadata (filled by the sync).
     github_id = models.BigIntegerField(null=True, blank=True, unique=True)

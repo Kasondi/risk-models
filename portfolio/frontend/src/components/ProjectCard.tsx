@@ -22,6 +22,13 @@ export function languageColor(language: string) {
   return COLORS[language] ?? "#8b949e";
 }
 
+export function StatusBadge({ project }: { project: Project }) {
+  if (project.status === "planned") return <span className="badge badge-muted">Planned</span>;
+  if (project.status === "in_progress") return <span className="badge badge-muted">In progress</span>;
+  if (project.is_featured) return <span className="badge">Featured</span>;
+  return null;
+}
+
 export default function ProjectCard({ project }: { project: Project }) {
   return (
     <article className="card project-card">
@@ -33,8 +40,11 @@ export default function ProjectCard({ project }: { project: Project }) {
               {project.title}
             </Link>
           </h3>
-          {project.is_featured && <span className="badge">Featured</span>}
+          <StatusBadge project={project} />
         </div>
+        {(project.role || project.period) && (
+          <p className="project-role">{[project.role, project.period].filter(Boolean).join(" · ")}</p>
+        )}
         <p className="muted">{project.summary || "No description yet."}</p>
         {project.topics.length > 0 && (
           <ul className="tags">

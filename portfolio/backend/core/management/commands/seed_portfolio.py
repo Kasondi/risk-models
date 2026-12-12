@@ -1,52 +1,62 @@
-from datetime import date
+import json
+from pathlib import Path
 
+from django.conf import settings
 from django.core.management.base import BaseCommand
+from django.db import transaction
 
 from core.models import Education, Experience, Profile, Project, Skill
 
+DEFAULT_FILE = Path(settings.BASE_DIR) / "content" / "cv.json"
+
 
 class Command(BaseCommand):
-    help = "Create placeholder CV content (only fills empty tables). Edit everything in /admin afterwards."
+    help = (
+        "Load CV content from content/cv.json. By default it only fills empty sections, so edits "
+        "made in /admin are kept. Use --replace to overwrite them with the file's content."
+    )
 
-    def handle(self, *args, **options):
-        if not Profile.load():
-            Profile.objects.create(
-                name="Your Name",
-                headline="Actuarial Analyst · Risk Modeller · Developer",
-                bio=(
-                    "I build quantitative models that help companies understand and reduce their risk. "
-                    "Edit this text in the admin panel."
-                ),
-                location="Your City",
-                github_url="https://github.com/Kasondi",
-            )
-        if not Skill.objects.exists():
-            for i, (name, cat, lvl) in enumerate([
-                ("Python", "Languages", 4), ("SQL", "Languages", 4), ("R", "Languages", 3),
-                ("Risk modelling", "Actuarial", 4), ("Monte Carlo simulation", "Actuarial", 4),
-                ("Statistics", "Actuarial", 4), ("Django", "Tools", 3), ("React", "Tools", 3),
-                ("Git & GitHub", "Tools", 4),
-            ]):
-                Skill.objects.create(name=name, category=cat, level=lvl, order=i)
-        if not Experience.objects.exists():
-            Experience.objects.create(
-                role="Your role", organization="Company name", start_date=date(2024, 1, 1),
-                description="- What you did\n- What impact it had",
-            )
-        if not Education.objects.exists():
-            Education.objects.create(
-                institution="University name", qualification="BSc Actuarial Science",
-                start_date=date(2020, 1, 1), end_date=date(2023, 12, 1),
-            )
-        if not Project.objects.exists():
-            Project.objects.create(
-                title="Risk Models",
-                summary="Actuarial risk model: assess company risk and test counter-measures.",
-                description=(
-                    "## Overview\nAn actuarial model that quantifies a company's risk exposure and "
-                    "lets you test how counter-measures change the outcome.\n\n"
-                    "_This placeholder is replaced automatically once the GitHub sync runs._"
-                ),
-                language="Python", topics=["actuarial", "risk", "simulation"], is_featured=True,
-            )
-        self.stdout.write(self.style.SUCCESS("Seeded placeholder content. Edit it at /admin."))
+    def add_arguments(self, parser):
+        parser.add_argument("--file", default=str(DEFAULT_FILE), help="Path to a CV JSON file.")
+        parser.add_argument(
+            "--replace",
+            action="store_true",
+            help="Replace profile, experience, education, skills and hand-added projects. "
+            "Projects synced from GitHub are never touched.",
+        )
+
+    @transaction.atomic
+    def handle(self, *args, file, replace, **options):
+        data = json.loads(Path(file).read_text(encoding="utf-8"))
+        loaded = []
+
+        if replace or not Profile.load():
+            profile = Profile.load() or Profile()
+            for key, value in data.get("profile", {}).items():
+                setattr(profile, key, value)
+            profile.save()
+            loaded.append("profile")
+
+        for model, key in [(Experience, "experience"), (Education, "education"), (Skill, "skills")]:
+            if replace:
+                model.objects.all().delete()
+            if not model.objects.exists():
+                for i, item in enumerate(data.get(key, [])):
+                    model.objects.create(order=item.pop("order", i), **item)
+                loaded.append(key)
+
+        projects = data.get("projects", [])
+        if replace:
+            # Remove hand-added projects that would otherwise be duplicated.
+            titles = [p["title"] for p in projects]
+            Project.objects.filter(source=Project.Source.MANUAL, title__in=titles).delete()
+        if replace or not Project.objects.exists():
+            for item in projects:
+                # Skip a project the GitHub sync has already imported under the same name.
+                if Project.objects.filter(title__iexact=item["title"]).exists():
+                    continue
+                Project.objects.create(**item)
+            loaded.append("projects")
+
+        msg = f"Loaded: {', '.join(loaded)}." if loaded else "Nothing loaded (all sections already have content)."
+        self.stdout.write(self.style.SUCCESS(f"{msg} Edit anything at /admin."))

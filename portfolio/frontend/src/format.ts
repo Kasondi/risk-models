@@ -5,7 +5,9 @@ export function formatMonth(value: string | null | undefined): string {
 }
 
 export function formatRange(start: string | null, end: string | null): string {
+  if (!start && !end) return "";
   const s = formatMonth(start);
+  if (start && !end && new Date(start).getTime() > Date.now()) return `From ${s}`;
   const e = end ? formatMonth(end) : "Present";
   return s ? `${s} – ${e}` : e;
 }
