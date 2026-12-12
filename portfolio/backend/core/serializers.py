@@ -9,7 +9,7 @@ class ProfileSerializer(serializers.ModelSerializer):
     class Meta:
         model = Profile
         fields = [
-            "name", "headline", "bio", "location", "email", "avatar_url",
+            "name", "headline", "availability", "bio", "location", "email", "avatar_url",
             "github_url", "linkedin_url", "website_url", "cv",
         ]
 
@@ -45,7 +45,7 @@ class ProjectListSerializer(serializers.ModelSerializer):
     class Meta:
         model = Project
         fields = [
-            "slug", "title", "summary", "source", "repo_url", "homepage_url", "language",
+            "slug", "title", "summary", "source", "status", "period", "role", "repo_url", "homepage_url", "language",
             "topics", "stars", "forks", "is_featured", "is_archived", "image_url",
             "repo_created_at", "repo_pushed_at", "created_at",
         ]

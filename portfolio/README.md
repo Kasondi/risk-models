@@ -54,7 +54,7 @@ python -m venv ../.venv && source ../.venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env              # then edit values
 python manage.py migrate
-python manage.py seed_portfolio   # placeholder CV content to edit
+python manage.py seed_portfolio   # loads your CV from backend/content/cv.json
 python manage.py createsuperuser  # your admin login
 python manage.py sync_github      # pull in your repos
 python manage.py runserver        # http://localhost:8000/admin
@@ -65,7 +65,7 @@ npm install
 npm run dev                       # http://localhost:5173 (proxies /api to Django)
 ```
 
-Then fill in your real details at <http://localhost:8000/admin>: **Profile**, **Experience**, **Education**, **Skills**. Add a CV link, LinkedIn and a photo URL too.
+Your CV content lives in `backend/content/cv.json` and is loaded by `seed_portfolio`. It only fills empty sections, so edits made in the admin are kept. After changing the file, run `python manage.py seed_portfolio --replace` to reload it (projects synced from GitHub are never touched). Day-to-day edits, a photo URL and a CV link go in <http://localhost:8000/admin>.
 
 Run the tests with `python manage.py test` (backend) and `npm run build` (frontend, includes type-checking).
 

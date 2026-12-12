@@ -15,6 +15,14 @@ export default function Home() {
   return (
     <>
       <Hero />
+      {profile?.bio && (
+        <section id="about" className="section section-tight">
+          <div className="container narrow-left">
+            <h2>About me</h2>
+            <Markdown>{profile.bio}</Markdown>
+          </div>
+        </section>
+      )}
       <FeaturedProjects />
       <ExperienceSection />
       <SkillsSection />
@@ -23,7 +31,7 @@ export default function Home() {
           <div>
             <h2>Get in touch</h2>
             <p className="muted">
-              Interested in working together or want to talk about a model? Send a message
+              Hiring for an internship, or want to talk about actuarial work or risk models? Send a message
               {profile?.email && (
                 <>
                   {" "}or email <a href={`mailto:${profile.email}`}>{profile.email}</a>
@@ -41,16 +49,20 @@ export default function Home() {
 
 function Hero() {
   const profile = useProfile();
-  const { data: stats } = useAsync(() => api.stats(), []);
 
   return (
     <section className="hero">
-      <div className="container hero-grid">
+      <div className={profile?.avatar_url ? "container hero-grid" : "container"}>
         <div>
           {profile?.location && <p className="eyebrow">{profile.location}</p>}
           <h1>{profile?.name ?? " "}</h1>
           <p className="lead">{profile?.headline}</p>
-          {profile?.bio && <Markdown>{profile.bio}</Markdown>}
+          {profile?.availability && (
+            <p className="availability">
+              <span className="pulse" aria-hidden="true" />
+              {profile.availability}
+            </p>
+          )}
           <div className="actions">
             <Link to="/projects" className="btn">See my work</Link>
             {profile?.cv && (
@@ -64,27 +76,11 @@ function Hero() {
             )}
           </div>
         </div>
-        <div className="hero-side">
-          {profile?.avatar_url && <img className="avatar" src={profile.avatar_url} alt={profile.name} />}
-          {stats && (
-            <dl className="stats">
-              <div>
-                <dt>Projects</dt>
-                <dd>{stats.projects}</dd>
-              </div>
-              <div>
-                <dt>Languages</dt>
-                <dd>{stats.languages.length}</dd>
-              </div>
-              {stats.stars > 0 && (
-                <div>
-                  <dt>Stars</dt>
-                  <dd>{stats.stars}</dd>
-                </div>
-              )}
-            </dl>
-          )}
-        </div>
+        {profile?.avatar_url && (
+          <div className="hero-side">
+            <img className="avatar" src={profile.avatar_url} alt={profile.name} />
+          </div>
+        )}
       </div>
     </section>
   );
@@ -149,7 +145,7 @@ function ExperienceSection() {
                 <li key={e.id}>
                   <p className="timeline-date">{formatRange(e.start_date, e.end_date)}</p>
                   <h3>{e.qualification}</h3>
-                  <p className="muted">{e.institution}</p>
+                  {e.institution && <p className="muted">{e.institution}</p>}
                   {e.description && <Markdown>{e.description}</Markdown>}
                 </li>
               ))}
@@ -181,11 +177,13 @@ function SkillsSection() {
                 {skills.map((s) => (
                   <li key={s.id}>
                     <span>{s.name}</span>
-                    <span className="meter" aria-label={`${s.level} out of 5`}>
-                      {[1, 2, 3, 4, 5].map((i) => (
-                        <span key={i} className={i <= s.level ? "on" : ""} />
-                      ))}
-                    </span>
+                    {s.level > 0 && (
+                      <span className="meter" aria-label={`${s.level} out of 5`}>
+                        {[1, 2, 3, 4, 5].map((i) => (
+                          <span key={i} className={i <= s.level ? "on" : ""} />
+                        ))}
+                      </span>
+                    )}
                   </li>
                 ))}
               </ul>

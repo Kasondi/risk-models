@@ -1,6 +1,7 @@
 export interface Profile {
   name: string;
   headline: string;
+  availability: string;
   bio: string;
   location: string;
   email: string;
@@ -16,6 +17,9 @@ export interface Project {
   title: string;
   summary: string;
   source: "manual" | "github";
+  status: "completed" | "in_progress" | "planned";
+  period: string;
+  role: string;
   repo_url: string;
   homepage_url: string;
   language: string;
