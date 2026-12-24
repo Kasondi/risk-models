@@ -68,6 +68,8 @@ python3 actuarial_risk_model.py
 
 It prints the full report, which is saved in [`risk_report.txt`](risk_report.txt). The figures above come from that run.
 
+To rebuild the charts: `pip install matplotlib` then `python3 docs/make_charts.py`.
+
 ## What I'd add next
 
 - Multi-year projection instead of a single year
